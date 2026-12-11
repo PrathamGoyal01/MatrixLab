@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatrixLab | Linear Algebra Workspace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div>
+                <h2>MatrixLab</h2>
+                <p>Linear Algebra Studio</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <button class="nav-item active" data-page="workspace">
+            <span>▦</span> Matrix Workspace
+        </button>
+
+        <button class="nav-item" data-page="overview">
+            <span>⌂</span> Overview
+        </button>
+
+        <div class="sidebar-label">OPERATIONS</div>
+
+        <button class="nav-item category-link" data-category="arithmetic">Arithmetic</button>
+        <button class="nav-item category-link" data-category="properties">Matrix Properties</button>
+        <button class="nav-item category-link" data-category="rref">RREF</button>
+        <button class="nav-item category-link" data-category="decompositions">Decompositions</button>
+        <button class="nav-item category-link" data-category="eigen">Eigenvalues & Eigenvectors</button>
+        <button class="nav-item category-link" data-category="subspaces">Vector Spaces & Subspaces</button>
+        <button class="nav-item category-link" data-category="projections">Projections</button>
+        <button class="nav-item category-link" data-category="transformations">Transformations & Manipulation</button>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                MatrixLab
+                <span class="status-text">Ready</span>
+            </div>
+            <p>Built for exploring linear algebra.</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">MatrixLab / <span id="breadcrumb-current">Workspace</span></div>
+                <h1 id="page-title">Matrix Workspace</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="system-status">
+                    <span class="status-dot"></span>
+                    Local workspace
+                </span>
+            </div>
+        </header>
+
+        <section id="overview-page" class="page hidden">
+            <div class="welcome-card">
+                <div>
+                    <span class="eyebrow">LINEAR ALGEBRA TOOLKIT</span>
+                    <h2>Explore matrices.<br>Understand the mathematics.</h2>
+                    <p>Perform matrix calculations, explore vector spaces, and study important linear algebra concepts in one workspace.</p>
+                    <button id="open-workspace">Open Workspace →</button>
+                </div>
+                <div class="welcome-symbol">A</div>
+            </div>
+
+            <h2 class="section-heading">Your toolkit</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">＋</span>
+                    <h3>Arithmetic</h3>
+                    <p>Addition, subtraction, multiplication and more.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">◫</span>
+                    <h3>Matrix Properties</h3>
+                    <p>Explore rank, determinant, inverse and other properties.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⌗</span>
+                    <h3>Decompositions</h3>
+                    <p>Compute LU, QR and singular value decompositions.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">λ</span>
+                    <h3>Eigen Analysis</h3>
+                    <p>Study eigenvalues, eigenvectors and eigenspaces.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">↗</span>
+                    <h3>Subspaces</h3>
+                    <p>Explore null spaces, column spaces and orthogonality.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⇄</span>
+                    <h3>Transformations</h3>
+                    <p>Apply transformations and manipulate matrices.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="workspace-page" class="page">
+
+            <div class="intro">
+                <div>
+                    <span class="eyebrow">CALCULATION ENVIRONMENT</span>
+                    <h2>Work with matrices</h2>
+                    <p>Choose an operation, enter your matrices, and calculate.</p>
+                </div>
+                <div class="intro-decoration">Σ</div>
+            </div>
+
+            <section class="panel operation-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="step-number">01</span>
+                        <h2>Select operation</h2>
+                    </div>
+                </div>
+
+                <div class="selection-grid">
+                    <label>
+                        <span>Category</span>
+                        <select id="category">
+                            <option value="">Select category</option>
+                            <option value="arithmetic">Arithmetic</option>
+                            <option value="properties">Matrix Properties</option>
+                            <option value="rref">RREF</option>
+                            <option value="decompositions">Decompositions</option>
+                            <option value="eigen">Eigenvalues & Eigenvectors</option>
+                            <option value="subspaces">Vector Spaces & Subspaces</option>
+                            <option value="projections">Projections</option>
+                            <option value="transformations">Transformations & Manipulation</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        <span>Operation</span>
+                        <select id="operation" disabled>
+                            <option value="">Select operation</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+
+            <section class="panel matrix-section">
+                <div class="panel-heading">
+                    <div>
+                        <span class="step-number">02</span>
+                        <h2>Enter matrices</h2>
+                    </div>
+                    <span class="panel-note">Up to 15 × 15</span>
+                </div>
+
+                <div id="matrix-container" class="matrix-container">
+                    <div class="empty-state">
+                        <div class="empty-icon">▦</div>
+                        <p>Select an operation to create your matrix.</p>
+                    </div>
+                </div>
+
+                <div id="parameters" class="parameters"></div>
+
+                <button id="calculate" class="calculate-button" disabled>
+                    Calculate <span>→</span>
+                </button>
+            </section>
+
+            <section class="panel result-section">
+                <div class="panel-heading">
+                    <div>
+                        <span class="step-number">03</span>
+                        <h2>Result</h2>
+                    </div>
+                    <button id="clear-result" class="text-button">Clear result</button>
+                </div>
+
+                <div id="result" class="result-area">
+                    <div class="result-placeholder">
+                        <span>∑</span>
+                        <p>Your calculation result will appear here.</p>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+        <footer class="footer">
+            <span>MatrixLab</span>
+            <span>Linear Algebra Workspace</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
